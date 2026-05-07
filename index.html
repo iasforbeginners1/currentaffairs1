@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenge the Winner</title>
+    <style>
+        :root { --primary: #2c3e50; --gold: #f1c40f; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .game-card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); width: 90%; max-width: 500px; text-align: center; }
+        .hidden { display: none; }
+        input { width: 80%; padding: 12px; margin: 20px 0; border: 2px solid #ddd; border-radius: 10px; font-size: 18px; }
+        button { background: var(--primary); color: white; border: none; padding: 12px 25px; border-radius: 10px; cursor: pointer; font-size: 18px; margin: 10px; transition: 0.3s; }
+        button:hover { transform: scale(1.05); background: #34495e; }
+        .timer { font-size: 24px; font-weight: bold; color: #e74c3c; margin-bottom: 20px; }
+        .question { font-size: 22px; margin-bottom: 30px; min-height: 80px; }
+        #winner-flash { font-size: 45px; font-weight: 900; color: #27ae60; text-transform: uppercase; animation: zoom 0.8s infinite alternate; margin-top: 20px; }
+        @keyframes zoom { from { transform: scale(1); } to { transform: scale(1.1); } }
+    </style>
+</head>
+<body>
+
+<div id="entry-page" class="game-card">
+    <h1 style="color: var(--primary);">Challenge the Winner 🏆</h1>
+    <p>Apna Naam likhein aur muqabla shuru karein!</p>
+    <input type="text" id="student-name" placeholder="Aapka Naam yahan...">
+    <br>
+    <button onclick="startGame()">Challenge Shuru Karein</button>
+</div>
+
+<div id="quiz-page" class="game-card hidden">
+    <div class="timer">⏳ Time: <span id="timer-val">0</span>s</div>
+    <div id="q-container">
+        <p class="question" id="q-text"></p>
+        <button onclick="checkAnswer(true)" style="background: #27ae60;">TRUE</button>
+        <button onclick="checkAnswer(false)" style="background: #e74c3c;">FALSE</button>
+    </div>
+    <p style="margin-top: 20px;">Sawal: <span id="q-num">1</span>/5</p>
+</div>
+
+<div id="result-page" class="game-card hidden">
+    <h2>Khel Samapt!</h2>
+    <p id="final-score" style="font-size: 20px;"></p>
+    <div id="winner-section" class="hidden">
+        <p>🎉 Naya Record! Aap hain...</p>
+        <div id="winner-flash">TOP WINNER</div>
+    </div>
+    <button onclick="location.reload()">Dobara Kheleinte</button>
+</div>
+
+<script>
+    let studentName = "";
+    let score = 0;
+    let currentQ = 0;
+    let startTime;
+    let timerInterval;
+
+    const questions = [
+        { q: "UPPCS Prelims 6 June 2026 ko hai?", a: true },
+        { q: "Ganga nadi UP ki sabse badi nadi hai?", a: true },
+        { q: "Bharat ka sanvidhan 1947 mein lagu hua?", a: false },
+        { q: "Lucknow UP ki rajdhani hai?", a: true },
+        { q: "Sun West se nikalta hai?", a: false }
+    ];
+
+    function startGame() {
+        studentName = document.getElementById('student-name').value.trim();
+        if(!studentName) { alert("Naam likhna zaroori hai!"); return; }
+        
+        document.getElementById('entry-page').classList.add('hidden');
+        document.getElementById('quiz-page').classList.remove('hidden');
+        
+        startTime = Date.now();
+        timerInterval = setInterval(() => {
+            document.getElementById('timer-val').innerText = Math.floor((Date.now() - startTime)/1000);
+        }, 1000);
+        
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        if(currentQ < questions.length) {
+            document.getElementById('q-text').innerText = questions[currentQ].q;
+            document.getElementById('q-num').innerText = currentQ + 1;
+        } else {
+            showResults();
+        }
+    }
+
+    function checkAnswer(val) {
+        if(val === questions[currentQ].a) score++;
+        currentQ++;
+        loadQuestion();
+    }
+
+    function showResults() {
+        clearInterval(timerInterval);
+        const totalTime = Math.floor((Date.now() - startTime)/1000);
+        
+        document.getElementById('quiz-page').classList.add('hidden');
+        document.getElementById('result-page').classList.remove('hidden');
+        
+        document.getElementById('final-score').innerText = 
+            `${studentName}, aapne ${score}/5 score kiya ${totalTime} seconds mein!`;
+
+        // Winner Logic: Score 5 and Time < 15s (Example threshold)
+        if(score === 5 && totalTime < 20) {
+            document.getElementById('winner-section').classList.remove('hidden');
+            document.getElementById('winner-flash').innerText = studentName;
+        }
+    }
+</script>
+</body>
+</html>
