@@ -3,198 +3,235 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Challenge the Winner - 7 May</title>
+    <title>Challenge - Beat the 90% Score | 7 May</title>
     <style>
         :root {
-            --primary-bg: #003399;
-            --accent-pink: #ff0066;
+            --primary-bg: #001a4d;
             --accent-yellow: #ffcc00;
             --white: #ffffff;
         }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: var(--primary-bg);
-            background: linear-gradient(135deg, #001a4d 0%, #003399 100%);
-            color: var(--white);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--primary-bg);
+            margin: 0;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            margin: 0;
-            overflow-x: hidden;
+            color: var(--white);
         }
         .container {
-            width: 90%;
+            width: 95%;
             max-width: 500px;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            padding: 30px;
+            background: #fff;
             border-radius: 20px;
-            border: 2px solid rgba(255, 255, 255, 0.2);
-            text-align: center;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            position: relative;
+            min-height: 700px;
+            display: flex;
+            flex-direction: column;
         }
-        .hidden { display: none; }
+        .hidden { display: none !important; }
         
-        /* Typography */
-        h1 { font-size: 2.5rem; margin-bottom: 10px; color: var(--accent-yellow); text-shadow: 2px 2px #000; }
-        .sub-title { background: #00aaff; padding: 5px 15px; border-radius: 20px; font-weight: bold; }
-        
-        /* Inputs & Buttons */
-        input[type="text"] {
+        /* STAGE 1: ENTRY SCREEN */
+        #stage1 {
+            background: url('https://i.postimg.cc/0jYv5vX7/ChatGPT-Image-May-7-2026-06-40-05-PM.png') no-repeat center center;
+            background-size: cover;
+            height: 100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 40px 20px;
+        }
+        #playerName {
             width: 80%;
             padding: 15px;
             border-radius: 30px;
-            border: none;
+            border: 2px solid #ddd;
             font-size: 1.1rem;
-            margin: 20px 0;
+            margin: 0 auto 20px auto;
+            display: block;
             text-align: center;
         }
         .btn-start {
-            background: linear-gradient(to right, #ff0066, #ffcc00);
+            background: linear-gradient(to right, #ff0066, #ff9900);
             color: white;
             padding: 15px 40px;
             border: none;
             border-radius: 30px;
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             font-weight: bold;
             cursor: pointer;
+            margin: 0 auto;
+            display: block;
             box-shadow: 0 5px 15px rgba(255, 0, 102, 0.4);
         }
-        .btn-true { background: #27ae60; color: white; padding: 15px 30px; border-radius: 10px; border: none; font-size: 1.2rem; width: 45%; cursor: pointer; }
-        .btn-false { background: #e74c3c; color: white; padding: 15px 30px; border-radius: 10px; border: none; font-size: 1.2rem; width: 45%; cursor: pointer; }
-        
-        /* Timer & Progress */
-        .timer-box { font-size: 1.5rem; font-weight: bold; margin-bottom: 15px; color: var(--accent-yellow); }
-        .progress { margin-top: 20px; font-size: 0.9rem; opacity: 0.8; }
-        
-        /* Winner Flash Section */
-        #winner-display {
-            font-size: 3.5rem;
-            font-weight: 900;
+
+        /* STAGE 2: QUIZ INTERFACE */
+        #stage2 {
+            background: #002266;
+            padding: 30px;
+            flex: 1;
+            text-align: center;
+        }
+        .timer-box {
+            font-size: 1.8rem;
+            font-weight: bold;
             color: var(--accent-yellow);
-            text-transform: uppercase;
-            animation: pulse 0.5s infinite alternate;
-            margin: 20px 0;
-            text-shadow: 0 0 20px rgba(255, 204, 0, 0.8);
+            margin-bottom: 20px;
+            border: 2px solid var(--accent-yellow);
+            display: inline-block;
+            padding: 5px 20px;
+            border-radius: 10px;
         }
-        @keyframes pulse {
-            from { transform: scale(1); }
-            to { transform: scale(1.1); }
+        .question-text {
+            font-size: 1.4rem;
+            line-height: 1.5;
+            min-height: 120px;
+            margin: 40px 0;
         }
-        .trophy { font-size: 5rem; margin-bottom: 10px; }
+        .btn-container {
+            display: flex;
+            justify-content: space-around;
+            gap: 15px;
+        }
+        .btn-option {
+            flex: 1;
+            padding: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .true { background: #28a745; color: white; }
+        .false { background: #dc3545; color: white; }
+        .btn-option:active { transform: scale(0.95); }
+
+        /* STAGE 4: RESULT SCREEN */
+        #stage4 {
+            background: url('https://i.postimg.cc/pTfC9D9f/ChatGPT-Image-May-7-2026-06-42-24-PM.png') no-repeat center center;
+            background-size: cover;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding-top: 150px;
+        }
+        .score-display {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #003399;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 40px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        .player-info {
+            font-size: 1.5rem;
+            color: #fff;
+            text-shadow: 2px 2px #000;
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>
 
-    <div id="stage1" class="container">
-        <div class="trophy">🏆</div>
-        <h1>Challenge the Winner</h1>
-        <div class="sub-title">Current Affairs - 7 May</div>
-        <p>Welcome to the QUIZ CONTEST!</p>
-        <input type="text" id="playerName" placeholder="अपना नाम लिखें...">
-        <br>
-        <button class="btn-start" onclick="startQuiz()">LET'S START! ></button>
-    </div>
+    <div class="container">
+        <div id="stage1">
+            <input type="text" id="playerName" placeholder="अपना नाम यहाँ लिखें...">
+            <button class="btn-start" onclick="startQuiz()">START QUIZ ></button>
+        </div>
 
-    <div id="stage2" class="container hidden">
-        <div class="timer-box">⏳ समय: <span id="timeCount">0</span>s</div>
-        <div id="quiz-content">
-            <p id="questionText" style="font-size: 1.3rem; min-height: 80px; margin-bottom: 30px;"></p>
-            <div style="display: flex; justify-content: space-between;">
-                <button class="btn-true" onclick="checkAnswer(true)">TRUE</button>
-                <button class="btn-false" onclick="checkAnswer(false)">FALSE</button>
+        <div id="stage2" class="hidden">
+            <div class="timer-box">⏳ <span id="timeCount">0</span>s</div>
+            <div class="progress" style="margin-bottom: 10px;">सवाल: <span id="qNum">1</span> / 15</div>
+            <div class="question-text" id="questionText"></div>
+            <div class="btn-container">
+                <button class="btn-option true" onclick="handleAnswer(true)">TRUE (सही)</button>
+                <button class="btn-option false" onclick="handleAnswer(false)">FALSE (गलत)</button>
             </div>
         </div>
-        <div class="progress">सवाल: <span id="qNum">1</span> / 15</div>
-    </div>
 
-    <div id="stage4" class="container hidden">
-        <div class="trophy">🥇</div>
-        <h2>THE WINNER IS</h2>
-        <div id="winner-display"></div>
-        <p id="final-stats" style="font-size: 1.2rem;"></p>
-        <p id="congrats-msg" style="color: var(--accent-yellow); font-weight: bold;"></p>
-        <button class="btn-start" onclick="location.reload()">दोबारा खेलें</button>
+        <div id="stage4" class="hidden">
+            <div class="player-info" id="finalPlayerName"></div>
+            <div class="score-display" id="finalScore">0/15</div>
+            <div style="margin-top: 100px;">
+                <button class="btn-start" onclick="location.reload()">TRY AGAIN</button>
+            </div>
+        </div>
     </div>
 
     <script>
-        let name = "";
-        let currentQuestion = 0;
+        let currentQ = 0;
         let score = 0;
-        let startTime;
-        let timerInterval;
+        let playerName = "";
+        let timer;
+        let seconds = 0;
 
         const questions = [
-            { q: "तमिलनाडु में सरकार बनाने के लिए 234 में से 118 सीटें होना अनिवार्य है।", a: true },
-            { q: "सुप्रीम कोर्ट के अनुसार, मेजॉरिटी केवल गवर्नर के सामने साबित करनी होती है।", a: false },
-            { q: "ग्रेट निकोबार आइलैंड प्रोजेक्ट के लिए ग्राम सभा की मंजूरी लेना जरूरी है।", a: true },
-            { q: "फॉरेस्ट राइट एक्ट के तहत ग्राम सभा का कोरम कम से कम 50% होना चाहिए।", a: true },
-            { q: "प्रोजेक्ट फ्रीडम ईरान द्वारा लॉन्च किया गया एक मिलिट्री ऑपरेशन है।", a: false },
-            { q: "गिनी कोफिशिएंट (Gini Coefficient) इनकम इनइक्वलिटी को मापने का पैमाना है।", a: true },
-            { q: "CEC की नियुक्ति वाले पैनल में अब भारत के मुख्य न्यायाधीश (CJI) शामिल नहीं हैं।", a: true },
-            { q: "NCRB का डाटा केवल उत्तर प्रदेश के अपराधों को ट्रैक करता है।", a: false },
-            { q: "भारत अपनी पहली 'बिग कैट समिट' जून 2026 में होस्ट करने जा रहा है।", a: true },
-            { q: "अंडमान और निकोबार के बीच में 10 डिग्री चैनल स्थित है।", a: true },
-            { q: "NCRB के अनुसार भारत में साइबर अपराध के मामले कम हो रहे हैं।", a: false },
-            { q: "सुप्रीम कोर्ट ने अनूप बरनवाल केस में चुनाव आयुक्तों की नियुक्ति पर फैसला दिया था।", a: true },
-            { q: "भारत में मेडिकल कॉलेजों में प्रोफेसरों की लगभग 40% सीटें खाली हैं।", a: true },
-            { q: "इंटरनेशनल बिग कैट अलायंस (IBCA) में केवल लायन और टाइगर ही शामिल हैं।", a: false },
-            { q: "फर्स्ट पास द पोस्ट सिस्टम का मतलब है जिसको सबसे ज्यादा वोट मिले वो विनर।", a: true }
+            { q: "तमिलनाडु में बहुमत साबित करने के लिए 118 विधायकों का समर्थन होना ज़रूरी है।", a: true },
+            { q: "सुप्रीम कोर्ट के अनुसार, मेजॉरिटी हमेशा गवर्नर के सामने राजभवन में साबित होनी चाहिए।", a: false },
+            { q: "हंग असेंबली (Hung Assembly) का अर्थ है जब किसी एक दल को पूर्ण बहुमत नहीं मिलता।", a: true },
+            { q: "ग्रेट निकोबार आइलैंड प्रोजेक्ट के तहत अंतरराष्ट्रीय हवाई अड्डा बनाया जाना प्रस्तावित है।", a: true },
+            { q: "फॉरेस्ट राइट्स एक्ट के तहत ग्राम सभा का कोरम कम से कम 75% होना अनिवार्य है।", a: false },
+            { q: "प्रोजेक्ट फ्रीडम (Project Freedom) अमेरिका द्वारा हॉर्मुज जलडमरूमध्य के लिए शुरू किया गया था।", a: true },
+            { q: "चीफ इलेक्शन कमिश्नर की नियुक्ति वाले नए पैनल में CJI (मुख्य न्यायाधीश) शामिल हैं।", a: false },
+            { q: "गिनी कोफिशिएंट (Gini Coefficient) आय की असमानता मापने का एक आर्थिक सूचकांक है।", a: true },
+            { q: "NCRB का डाटा गृह मंत्रालय (Ministry of Home Affairs) के अधीन आता है।", a: true },
+            { q: "भारत अपनी पहली 'बिग कैट समिट' जून में दिल्ली में आयोजित करने जा रहा है।", a: true },
+            { q: "अंतरराष्ट्रीय बिग कैट अलायंस (IBCA) में केवल वही देश शामिल हो सकते हैं जहाँ सातों बिग कैट मिलते हैं।", a: false },
+            { q: "NCRB के नए डाटा के अनुसार भारत में साइबर अपराधों में 17% की कमी आई है।", a: false },
+            { q: "भारत के मेडिकल संस्थानों में प्रोफेसर्स/फैकल्टी की लगभग 40% सीटें खाली हैं।", a: true },
+            { q: "अंडमान और निकोबार द्वीपों के बीच डंकन पैसेज (Duncan Passage) स्थित है।", a: false },
+            { q: "अनुप बरनवाल केस (2023) चुनाव आयुक्तों की नियुक्ति प्रक्रिया से संबंधित है।", a: true }
         ];
 
         function startQuiz() {
-            name = document.getElementById('playerName').value.trim();
-            if (name === "") {
+            playerName = document.getElementById('playerName').value.trim();
+            if (playerName === "") {
                 alert("कृपया अपना नाम दर्ज करें!");
                 return;
             }
             document.getElementById('stage1').classList.add('hidden');
             document.getElementById('stage2').classList.remove('hidden');
             
-            startTime = Date.now();
-            timerInterval = setInterval(updateTimer, 1000);
+            timer = setInterval(() => {
+                seconds++;
+                document.getElementById('timeCount').innerText = seconds;
+            }, 1000);
+            
             showQuestion();
         }
 
-        function updateTimer() {
-            let elapsed = Math.floor((Date.now() - startTime) / 1000);
-            document.getElementById('timeCount').innerText = elapsed;
-        }
-
         function showQuestion() {
-            if (currentQuestion < questions.length) {
-                document.getElementById('questionText').innerText = questions[currentQuestion].q;
-                document.getElementById('qNum').innerText = currentQuestion + 1;
+            if (currentQ < questions.length) {
+                document.getElementById('questionText').innerText = questions[currentQ].q;
+                document.getElementById('qNum').innerText = currentQ + 1;
             } else {
                 endQuiz();
             }
         }
 
-        function checkAnswer(userAns) {
-            if (userAns === questions[currentQuestion].a) {
+        function handleAnswer(userAns) {
+            if (userAns === questions[currentQ].a) {
                 score++;
             }
-            currentQuestion++;
+            currentQ++;
             showQuestion();
         }
 
         function endQuiz() {
-            clearInterval(timerInterval);
-            let finalTime = Math.floor((Date.now() - startTime) / 1000);
-            
+            clearInterval(timer);
             document.getElementById('stage2').classList.add('hidden');
             document.getElementById('stage4').classList.remove('hidden');
             
-            document.getElementById('winner-display').innerText = name;
-            document.getElementById('final-stats').innerText = `स्कोर: ${score}/15 | समय: ${finalTime} सेकंड`;
-
-            // Winner Logic: Jisne 12 se zyada sahi kiye aur kam time liya
-            if (score >= 12 && finalTime < 60) {
-                document.getElementById('congrats-msg').innerText = "बधाई हो! आप एक सच्चे चैंपियन हैं! 🎉";
-            } else {
-                document.getElementById('congrats-msg').innerText = "अच्छा प्रयास! थोड़ा और तेज़ होने की कोशिश करें।";
-            }
+            document.getElementById('finalPlayerName').innerText = playerName.toUpperCase();
+            document.getElementById('finalScore').innerText = `${score}/15`;
         }
     </script>
 </body>
