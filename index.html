@@ -3,112 +3,199 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Challenge the Winner</title>
+    <title>Challenge the Winner - 7 May</title>
     <style>
-        :root { --primary: #2c3e50; --gold: #f1c40f; }
-        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
-        .game-card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); width: 90%; max-width: 500px; text-align: center; }
+        :root {
+            --primary-bg: #003399;
+            --accent-pink: #ff0066;
+            --accent-yellow: #ffcc00;
+            --white: #ffffff;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--primary-bg);
+            background: linear-gradient(135deg, #001a4d 0%, #003399 100%);
+            color: var(--white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        .container {
+            width: 90%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
         .hidden { display: none; }
-        input { width: 80%; padding: 12px; margin: 20px 0; border: 2px solid #ddd; border-radius: 10px; font-size: 18px; }
-        button { background: var(--primary); color: white; border: none; padding: 12px 25px; border-radius: 10px; cursor: pointer; font-size: 18px; margin: 10px; transition: 0.3s; }
-        button:hover { transform: scale(1.05); background: #34495e; }
-        .timer { font-size: 24px; font-weight: bold; color: #e74c3c; margin-bottom: 20px; }
-        .question { font-size: 22px; margin-bottom: 30px; min-height: 80px; }
-        #winner-flash { font-size: 45px; font-weight: 900; color: #27ae60; text-transform: uppercase; animation: zoom 0.8s infinite alternate; margin-top: 20px; }
-        @keyframes zoom { from { transform: scale(1); } to { transform: scale(1.1); } }
+        
+        /* Typography */
+        h1 { font-size: 2.5rem; margin-bottom: 10px; color: var(--accent-yellow); text-shadow: 2px 2px #000; }
+        .sub-title { background: #00aaff; padding: 5px 15px; border-radius: 20px; font-weight: bold; }
+        
+        /* Inputs & Buttons */
+        input[type="text"] {
+            width: 80%;
+            padding: 15px;
+            border-radius: 30px;
+            border: none;
+            font-size: 1.1rem;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .btn-start {
+            background: linear-gradient(to right, #ff0066, #ffcc00);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 0, 102, 0.4);
+        }
+        .btn-true { background: #27ae60; color: white; padding: 15px 30px; border-radius: 10px; border: none; font-size: 1.2rem; width: 45%; cursor: pointer; }
+        .btn-false { background: #e74c3c; color: white; padding: 15px 30px; border-radius: 10px; border: none; font-size: 1.2rem; width: 45%; cursor: pointer; }
+        
+        /* Timer & Progress */
+        .timer-box { font-size: 1.5rem; font-weight: bold; margin-bottom: 15px; color: var(--accent-yellow); }
+        .progress { margin-top: 20px; font-size: 0.9rem; opacity: 0.8; }
+        
+        /* Winner Flash Section */
+        #winner-display {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--accent-yellow);
+            text-transform: uppercase;
+            animation: pulse 0.5s infinite alternate;
+            margin: 20px 0;
+            text-shadow: 0 0 20px rgba(255, 204, 0, 0.8);
+        }
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+        .trophy { font-size: 5rem; margin-bottom: 10px; }
     </style>
 </head>
 <body>
 
-<div id="entry-page" class="game-card">
-    <h1 style="color: var(--primary);">Challenge the Winner 🏆</h1>
-    <p>Apna Naam likhein aur muqabla shuru karein!</p>
-    <input type="text" id="student-name" placeholder="Aapka Naam yahan...">
-    <br>
-    <button onclick="startGame()">Challenge Shuru Karein</button>
-</div>
-
-<div id="quiz-page" class="game-card hidden">
-    <div class="timer">⏳ Time: <span id="timer-val">0</span>s</div>
-    <div id="q-container">
-        <p class="question" id="q-text"></p>
-        <button onclick="checkAnswer(true)" style="background: #27ae60;">TRUE</button>
-        <button onclick="checkAnswer(false)" style="background: #e74c3c;">FALSE</button>
+    <div id="stage1" class="container">
+        <div class="trophy">🏆</div>
+        <h1>Challenge the Winner</h1>
+        <div class="sub-title">Current Affairs - 7 May</div>
+        <p>Welcome to the QUIZ CONTEST!</p>
+        <input type="text" id="playerName" placeholder="अपना नाम लिखें...">
+        <br>
+        <button class="btn-start" onclick="startQuiz()">LET'S START! ></button>
     </div>
-    <p style="margin-top: 20px;">Sawal: <span id="q-num">1</span>/5</p>
-</div>
 
-<div id="result-page" class="game-card hidden">
-    <h2>Khel Samapt!</h2>
-    <p id="final-score" style="font-size: 20px;"></p>
-    <div id="winner-section" class="hidden">
-        <p>🎉 Naya Record! Aap hain...</p>
-        <div id="winner-flash">TOP WINNER</div>
+    <div id="stage2" class="container hidden">
+        <div class="timer-box">⏳ समय: <span id="timeCount">0</span>s</div>
+        <div id="quiz-content">
+            <p id="questionText" style="font-size: 1.3rem; min-height: 80px; margin-bottom: 30px;"></p>
+            <div style="display: flex; justify-content: space-between;">
+                <button class="btn-true" onclick="checkAnswer(true)">TRUE</button>
+                <button class="btn-false" onclick="checkAnswer(false)">FALSE</button>
+            </div>
+        </div>
+        <div class="progress">सवाल: <span id="qNum">1</span> / 15</div>
     </div>
-    <button onclick="location.reload()">Dobara Kheleinte</button>
-</div>
 
-<script>
-    let studentName = "";
-    let score = 0;
-    let currentQ = 0;
-    let startTime;
-    let timerInterval;
+    <div id="stage4" class="container hidden">
+        <div class="trophy">🥇</div>
+        <h2>THE WINNER IS</h2>
+        <div id="winner-display"></div>
+        <p id="final-stats" style="font-size: 1.2rem;"></p>
+        <p id="congrats-msg" style="color: var(--accent-yellow); font-weight: bold;"></p>
+        <button class="btn-start" onclick="location.reload()">दोबारा खेलें</button>
+    </div>
 
-    const questions = [
-        { q: "UPPCS Prelims 6 June 2026 ko hai?", a: true },
-        { q: "Ganga nadi UP ki sabse badi nadi hai?", a: true },
-        { q: "Bharat ka sanvidhan 1947 mein lagu hua?", a: false },
-        { q: "Lucknow UP ki rajdhani hai?", a: true },
-        { q: "Sun West se nikalta hai?", a: false }
-    ];
+    <script>
+        let name = "";
+        let currentQuestion = 0;
+        let score = 0;
+        let startTime;
+        let timerInterval;
 
-    function startGame() {
-        studentName = document.getElementById('student-name').value.trim();
-        if(!studentName) { alert("Naam likhna zaroori hai!"); return; }
-        
-        document.getElementById('entry-page').classList.add('hidden');
-        document.getElementById('quiz-page').classList.remove('hidden');
-        
-        startTime = Date.now();
-        timerInterval = setInterval(() => {
-            document.getElementById('timer-val').innerText = Math.floor((Date.now() - startTime)/1000);
-        }, 1000);
-        
-        loadQuestion();
-    }
+        const questions = [
+            { q: "तमिलनाडु में सरकार बनाने के लिए 234 में से 118 सीटें होना अनिवार्य है।", a: true },
+            { q: "सुप्रीम कोर्ट के अनुसार, मेजॉरिटी केवल गवर्नर के सामने साबित करनी होती है।", a: false },
+            { q: "ग्रेट निकोबार आइलैंड प्रोजेक्ट के लिए ग्राम सभा की मंजूरी लेना जरूरी है।", a: true },
+            { q: "फॉरेस्ट राइट एक्ट के तहत ग्राम सभा का कोरम कम से कम 50% होना चाहिए।", a: true },
+            { q: "प्रोजेक्ट फ्रीडम ईरान द्वारा लॉन्च किया गया एक मिलिट्री ऑपरेशन है।", a: false },
+            { q: "गिनी कोफिशिएंट (Gini Coefficient) इनकम इनइक्वलिटी को मापने का पैमाना है।", a: true },
+            { q: "CEC की नियुक्ति वाले पैनल में अब भारत के मुख्य न्यायाधीश (CJI) शामिल नहीं हैं।", a: true },
+            { q: "NCRB का डाटा केवल उत्तर प्रदेश के अपराधों को ट्रैक करता है।", a: false },
+            { q: "भारत अपनी पहली 'बिग कैट समिट' जून 2026 में होस्ट करने जा रहा है।", a: true },
+            { q: "अंडमान और निकोबार के बीच में 10 डिग्री चैनल स्थित है।", a: true },
+            { q: "NCRB के अनुसार भारत में साइबर अपराध के मामले कम हो रहे हैं।", a: false },
+            { q: "सुप्रीम कोर्ट ने अनूप बरनवाल केस में चुनाव आयुक्तों की नियुक्ति पर फैसला दिया था।", a: true },
+            { q: "भारत में मेडिकल कॉलेजों में प्रोफेसरों की लगभग 40% सीटें खाली हैं।", a: true },
+            { q: "इंटरनेशनल बिग कैट अलायंस (IBCA) में केवल लायन और टाइगर ही शामिल हैं।", a: false },
+            { q: "फर्स्ट पास द पोस्ट सिस्टम का मतलब है जिसको सबसे ज्यादा वोट मिले वो विनर।", a: true }
+        ];
 
-    function loadQuestion() {
-        if(currentQ < questions.length) {
-            document.getElementById('q-text').innerText = questions[currentQ].q;
-            document.getElementById('q-num').innerText = currentQ + 1;
-        } else {
-            showResults();
+        function startQuiz() {
+            name = document.getElementById('playerName').value.trim();
+            if (name === "") {
+                alert("कृपया अपना नाम दर्ज करें!");
+                return;
+            }
+            document.getElementById('stage1').classList.add('hidden');
+            document.getElementById('stage2').classList.remove('hidden');
+            
+            startTime = Date.now();
+            timerInterval = setInterval(updateTimer, 1000);
+            showQuestion();
         }
-    }
 
-    function checkAnswer(val) {
-        if(val === questions[currentQ].a) score++;
-        currentQ++;
-        loadQuestion();
-    }
-
-    function showResults() {
-        clearInterval(timerInterval);
-        const totalTime = Math.floor((Date.now() - startTime)/1000);
-        
-        document.getElementById('quiz-page').classList.add('hidden');
-        document.getElementById('result-page').classList.remove('hidden');
-        
-        document.getElementById('final-score').innerText = 
-            `${studentName}, aapne ${score}/5 score kiya ${totalTime} seconds mein!`;
-
-        // Winner Logic: Score 5 and Time < 15s (Example threshold)
-        if(score === 5 && totalTime < 20) {
-            document.getElementById('winner-section').classList.remove('hidden');
-            document.getElementById('winner-flash').innerText = studentName;
+        function updateTimer() {
+            let elapsed = Math.floor((Date.now() - startTime) / 1000);
+            document.getElementById('timeCount').innerText = elapsed;
         }
-    }
-</script>
+
+        function showQuestion() {
+            if (currentQuestion < questions.length) {
+                document.getElementById('questionText').innerText = questions[currentQuestion].q;
+                document.getElementById('qNum').innerText = currentQuestion + 1;
+            } else {
+                endQuiz();
+            }
+        }
+
+        function checkAnswer(userAns) {
+            if (userAns === questions[currentQuestion].a) {
+                score++;
+            }
+            currentQuestion++;
+            showQuestion();
+        }
+
+        function endQuiz() {
+            clearInterval(timerInterval);
+            let finalTime = Math.floor((Date.now() - startTime) / 1000);
+            
+            document.getElementById('stage2').classList.add('hidden');
+            document.getElementById('stage4').classList.remove('hidden');
+            
+            document.getElementById('winner-display').innerText = name;
+            document.getElementById('final-stats').innerText = `स्कोर: ${score}/15 | समय: ${finalTime} सेकंड`;
+
+            // Winner Logic: Jisne 12 se zyada sahi kiye aur kam time liya
+            if (score >= 12 && finalTime < 60) {
+                document.getElementById('congrats-msg').innerText = "बधाई हो! आप एक सच्चे चैंपियन हैं! 🎉";
+            } else {
+                document.getElementById('congrats-msg').innerText = "अच्छा प्रयास! थोड़ा और तेज़ होने की कोशिश करें।";
+            }
+        }
+    </script>
 </body>
 </html>
